@@ -1,4 +1,12 @@
-import { summarize, getTotals, summarizeFlag, formatFlagItemText } from './summary.js';
+import {
+  summarize,
+  getTotals,
+  summarizeFlag,
+  formatFlagItemText,
+  formatDailyLocation,
+  formatDailyReasonText,
+  formatSlotLabel,
+} from './summary.js';
 import { WEEKLY_FULL_SCORE, rateRange } from './rating.js';
 
 function formatDateTitle(date, suffix = '值日检查扣分情况') {
@@ -6,9 +14,13 @@ function formatDateTitle(date, suffix = '值日检查扣分情况') {
   return `${month}月${day}日${suffix}`;
 }
 
-function locationText(record) {
-  if (record.locationType === 'student') return record.studentName || '学生';
-  return `第${record.row}排第${record.seat}个`;
+export function wrapLine(text, maxChars) {
+  if (!Number.isFinite(maxChars) || maxChars < 4 || text.length <= maxChars) return [text];
+  const lines = [];
+  for (let i = 0; i < text.length; i += maxChars) {
+    lines.push(text.slice(i, i + maxChars));
+  }
+  return lines;
 }
 
 export function wrapText(text, maxChars) {
@@ -138,20 +150,27 @@ export function buildImagePlan(records, date, options = {}) {
   };
   push({ type: 'title', text: formatDateTitle(date), x: width / 2, y, height: 70, size: 44, weight: 700, color: '#1F2937', align: 'center' });
   y += 16;
+  const indent = padding + 24;
+  const maxChars = Math.max(12, Math.floor((width - indent - padding) / 24));
   for (const group of groups) {
     push({ type: 'class', text: `${group.label}（${group.totalPoints}分）`, x: padding, y, height: 54, size: 30, weight: 700, color: '#1E5AA8', align: 'left' });
     for (const entry of group.entries) {
-      push({
-        type: 'entry',
-        text: `${locationText(entry)} · ${entry.reasonLabel} · -${entry.points}分`,
-        x: padding + 24,
-        y,
-        height: 42,
-        size: 24,
-        weight: 400,
-        color: '#1F2937',
-        align: 'left',
-      });
+      const slotLabel = formatSlotLabel(entry.slot);
+      const prefix = slotLabel ? `[${slotLabel}] ` : '';
+      const fullText = `${prefix}${formatDailyLocation(entry)} · ${formatDailyReasonText(entry)} · -${entry.points}分`;
+      for (const [index, line] of wrapLine(fullText, maxChars).entries()) {
+        push({
+          type: 'entry',
+          text: line,
+          x: index === 0 ? indent : indent + 24,
+          y,
+          height: 42,
+          size: 24,
+          weight: 400,
+          color: '#1F2937',
+          align: 'left',
+        });
+      }
     }
     y += 12;
   }

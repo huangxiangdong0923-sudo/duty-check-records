@@ -58,6 +58,9 @@ export function normalizeStudentCount(raw) {
 }
 
 export function normalizeRecord(input) {
+  const locationType = ['student', 'studentNo', 'class', 'seat'].includes(input.locationType)
+    ? input.locationType
+    : 'seat';
   const record = {
     id: String(input.id || makeId()),
     campus: getCampus(input.campus).id,
@@ -65,10 +68,10 @@ export function normalizeRecord(input) {
     date: String(input.date || ''),
     grade: Number(input.grade),
     classNo: Number(input.classNo),
-    locationType: input.locationType === 'student' ? 'student' : input.locationType === 'studentNo' ? 'studentNo' : 'seat',
-    row: input.row === null || input.row === '' ? null : Number(input.row),
-    seat: input.seat === null || input.seat === '' ? null : Number(input.seat),
-    studentName: String(input.studentName || '').trim(),
+    locationType,
+    row: locationType === 'class' || input.row === null || input.row === '' || input.row === undefined ? null : Number(input.row),
+    seat: locationType === 'class' || input.seat === null || input.seat === '' || input.seat === undefined ? null : Number(input.seat),
+    studentName: locationType === 'class' ? '' : String(input.studentName || '').trim(),
     studentNos: parseStudentNos(input.studentNos),
     slot: String(input.slot || ''),
     reasonCode: String(input.reasonCode || ''),
@@ -108,7 +111,9 @@ export function validateDraft(draft) {
       if (!Number.isInteger(people) || people < 1 || people > 99) errors.push('有问题的人数必须是 1-99 的整数');
     }
   } else {
-    if (draft.locationType === 'student') {
+    if (draft.locationType === 'class') {
+      // 整班/教室公共区域扣分（如垃圾桶、风扇、卫生工具等），无需座位号和姓名。
+    } else if (draft.locationType === 'student') {
       if (!String(draft.studentName || '').trim()) errors.push('请填写学生姓名');
     } else {
       if (!Number.isInteger(Number(draft.row)) || Number(draft.row) < 1) errors.push('第几排必须是正整数');
@@ -140,5 +145,30 @@ export function createRecord(draft, options = {}) {
 }
 
 export function updateRecord(record, patch, nowIso = new Date().toISOString()) {
-  return normalizeRecord({ ...record, ...patch, id: record.id, createdAt: record.createdAt, updatedAt: nowIso });
+  const nextModule = moduleOf(patch.module ?? record.module);
+  let nextReasonLabel = patch.reasonLabel ?? record.reasonLabel;
+  if (patch.reasonCode && !patch.reasonLabel) {
+    const matched = getReasonForModule(nextModule, patch.reasonCode);
+    if (matched) nextReasonLabel = matched.label;
+  }
+  return normalizeRecord({
+    ...record,
+    ...patch,
+    reasonLabel: nextReasonLabel,
+    id: record.id,
+    createdAt: record.createdAt,
+    updatedAt: nowIso,
+  });
+}
+
+export function editRecord(record, draft, options = {}) {
+  const result = validateDraft(draft);
+  if (!result.valid) throw new Error(result.errors.join('；'));
+  const now = options.now ? options.now() : new Date().toISOString();
+  const reason = getReasonForModule(moduleOf(draft.module), draft.reasonCode);
+  return updateRecord(record, {
+    ...draft,
+    reasonLabel: reason.label,
+    points: Number(draft.points || 1),
+  }, now);
 }

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>坪山实验学校 · 标准值日扣分登记单（A4 可打印）</title>
+  <style>
+    @page { size: A4 portrait; margin: 12mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #F1F5F9;
+      color: #111827;
+      font-family: "PingFang SC", "Microsoft YaHei", "Songti SC", sans-serif;
+    }
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    .toolbar p { margin: 0; font-size: 14px; color: #475569; }
+    .toolbar button {
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 10px;
+      background: #1E5AA8;
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sheet {
+      width: 210mm;
+      min-height: 273mm;
+      margin: 0 auto 18px;
+      background: #FFFFFF;
+      padding: 10mm 11mm;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      page-break-after: always;
+    }
+    .sheet:last-of-type { page-break-after: auto; }
+    h1 {
+      margin: 0 0 6px;
+      text-align: center;
+      font-size: 20px;
+      letter-spacing: 1px;
+    }
+    .subtitle {
+      margin: 0 0 10px;
+      text-align: center;
+      font-size: 12px;
+      color: #4B5563;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      padding: 6px 8px;
+      border: 1.5px solid #111827;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      margin-bottom: 8px;
+    }
+    th, td {
+      border: 1.5px solid #111827;
+      padding: 5px 6px;
+      font-size: 13px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    th {
+      background: #F3F4F6;
+      font-weight: 700;
+      height: 30px;
+    }
+    tbody td {
+      height: 38px;
+    }
+    .left { text-align: left; }
+    .tips {
+      border: 1px solid #374151;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #1F2937;
+    }
+    .tips strong { color: #000000; }
+    .box { display: inline-block; width: 11px; height: 11px; border: 1.2px solid #111827; vertical-align: -1px; margin-right: 3px; }
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .toolbar { display: none; }
+      .sheet { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <p>共 2 页：第 1 页「日常值日检查登记单」、第 2 页「周一升旗检查登记单」。格子放大设计，方便小学生书写与拍照自动识图。</p>
+    <button type="button" onclick="window.print()">打印 A4 登记单</button>
+  </div>
+
+  <!-- 第 1 页：日常值日检查 -->
+  <section class="sheet">
+    <h1>坪山实验学校 · 日常值日检查扣分登记单</h1>
+    <p class="subtitle">（请尽量写清班级、排/座或“整班”，拍照后可自动录入系统；保护隐私，非必要不写学生全名）</p>
+    <div class="meta-row">
+      <span>日期：202___年___月___日</span>
+      <span>校区：<span class="box"></span>东校区　<span class="box"></span>南校区</span>
+      <span>时段：<span class="box"></span>上午 <span class="box"></span>下午 <span class="box"></span>出操/升旗 <span class="box"></span>课间 <span class="box"></span>眼操</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 7%;">序号</th>
+          <th style="width: 15%;">班级<br><small>（如 三2）</small></th>
+          <th style="width: 24%;">位置<br><small>（第_排第_个 / 整班）</small></th>
+          <th style="width: 44%;">扣分原因（可简写关键词）</th>
+          <th style="width: 10%;">扣分</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>2</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>3</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>4</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>5</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>6</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>7</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>8</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>9</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>10</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>11</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>12</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>13</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>14</td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <div class="tips">
+      <strong>填写小贴士：</strong>
+      ① <strong>位置数法</strong>：面向讲台，靠近教室门口为第 1 排（从右往左数），再竖着数第几个（如“3排4个”）；垃圾桶、卫生工具、风扇电灯、柜子等公共项直接写<strong>“整班”</strong>。<br>
+      ② <strong>常见原因简写</strong>：地面垃圾 / 垃圾桶未套袋或过满 / 桌面涂画 / 柜子不整齐 / 卫生工具不整齐 / 书包未放柜子 / 风扇或电灯未关 / 升旗迟到 / 不出操 / 课间打闹 / 走廊扔垃圾 / 损坏公物 / 不做眼操 / 眼操不认真 / 顶撞值日生。
+    </div>
+  </section>
+
+  <!-- 第 2 页：周一升旗检查 -->
+  <section class="sheet">
+    <h1>坪山实验学校 · 周一升旗仪式扣分登记单</h1>
+    <p class="subtitle">（勾选扣分项，填写学号或人数即可；每人次默认扣 1 分）</p>
+    <div class="meta-row">
+      <span>日期：202___年___月___日（周一）</span>
+      <span>操场：<span class="box"></span>金轮操场（一、四）　<span class="box"></span>玉兔操场（二、三）　<span class="box"></span>南校区（五、六）</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 7%;">序号</th>
+          <th style="width: 14%;">班级<br><small>（如 一2）</small></th>
+          <th style="width: 45%;">扣分项目（请打 ✓）</th>
+          <th style="width: 24%;">学号 / 人数<br><small>（如 3、7号 或 3人）</small></th>
+          <th style="width: 10%;">扣分</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td></td><td class="left"><span class="box"></span>红领巾 <span class="box"></span>校服 <span class="box"></span>黑鞋 <span class="box"></span>迟到/逗留 <span class="box"></span>其他</td><td></td><td></td></tr>
+        <tr><td>2</td><td></td><td class="left"><span class="box"></span>红领巾 <span class="box"></span>校服 <span class="box"></span>黑鞋 <span class="box"></span>迟到/逗留 <span class="box"></span>其他</td><td></td><td></td></tr>
+        <tr><td>3</td><td></td><td class="left"><span class="box"></span>红领巾 <span class="box"></span>校服 <span class="box"></span>黑鞋 <span class="box"></span>迟到/逗留 <span class="box"></span>其他</td><td></td><td></td></tr>
+        <tr><td>4</td><td></td><td class="left"><span class="box"></span>红领巾 <span class="box"></span>校服 <span class="box"></span>黑鞋 <span class="box"></span>迟到/逗留 <span class="box"></span>其他</td><td></td><td></td></tr>
+        <tr><td>5</td><td></td><td class="left"><span class="box"></span>红领巾 <span class="box"></span>校服 <span class="box"></span>黑鞋 <span class="box"></span>迟到/逗留 <span class="box"></span>其他</td><td></td><td></td></tr>
+        <tr><td>6</td><td></td><td class="left"><span class="box"></span>红领巾 <span class="box"></span>校服 <span class="box"></span>黑鞋 <span class="box"></span>迟到/逗留 <span class="box"></span>其他</td><td></td><td></td></tr>
+        <tr><td>7</td><td></td><td class="left"><span class="box"></span>红领巾 <span class="box"></span>校服 <span class="box"></span>黑鞋 <span class="box"></span>迟到/逗留 <span class="box"></span>其他</td><td></td><td></td></tr>
+        <tr><td>8</td><td></td><td class="left"><span class="box"></span>红领巾 <span class="box"></span>校服 <span class="box"></span>黑鞋 <span class="box"></span>迟到/逗留 <span class="box"></span>其他</td><td></td><td></td></tr>
+        <tr><td>9</td><td></td><td class="left"><span class="box"></span>红领巾 <span class="box"></span>校服 <span class="box"></span>黑鞋 <span class="box"></span>迟到/逗留 <span class="box"></span>其他</td><td></td><td></td></tr>
+        <tr><td>10</td><td></td><td class="left"><span class="box"></span>红领巾 <span class="box"></span>校服 <span class="box"></span>黑鞋 <span class="box"></span>迟到/逗留 <span class="box"></span>其他</td><td></td><td></td></tr>
+        <tr><td>11</td><td></td><td class="left"><span class="box"></span>红领巾 <span class="box"></span>校服 <span class="box"></span>黑鞋 <span class="box"></span>迟到/逗留 <span class="box"></span>其他</td><td></td><td></td></tr>
+        <tr><td>12</td><td></td><td class="left"><span class="box"></span>红领巾 <span class="box"></span>校服 <span class="box"></span>黑鞋 <span class="box"></span>迟到/逗留 <span class="box"></span>其他</td><td></td><td></td></tr>
+        <tr><td>13</td><td></td><td class="left"><span class="box"></span>红领巾 <span class="box"></span>校服 <span class="box"></span>黑鞋 <span class="box"></span>迟到/逗留 <span class="box"></span>其他</td><td></td><td></td></tr>
+        <tr><td>14</td><td></td><td class="left"><span class="box"></span>红领巾 <span class="box"></span>校服 <span class="box"></span>黑鞋 <span class="box"></span>迟到/逗留 <span class="box"></span>其他</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <div class="tips">
+      <strong>说明：</strong>同一班有不同扣分项请分行填写；如果不知道具体学号，直接写“几人”（如 <code>4人</code>）；全班迟到或逗留在教室可写“整班”。
+    </div>
+  </section>
+</body>
+</html>

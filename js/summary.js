@@ -1,10 +1,32 @@
 import { FLAG_REASONS, groundForGrade } from './modules.js';
+import { SLOTS } from './reasons.js';
 import { getCampus } from './campuses.js';
 
 const GRADE_LABELS = { 1: '一年级', 2: '二年级', 3: '三年级', 4: '四年级', 5: '五年级', 6: '六年级' };
+const SLOT_LABELS = Object.fromEntries(SLOTS.map((slot) => [slot.code, slot.label]));
 
 function moduleOf(record) {
   return record?.module === 'flag' ? 'flag' : 'daily';
+}
+
+export function formatSlotLabel(slotCode) {
+  return SLOT_LABELS[slotCode] || '';
+}
+
+export function formatDailyLocation(record) {
+  if (record.locationType === 'class') return '整班/教室';
+  if (record.locationType === 'student') return record.studentName || '学生';
+  return `第${record.row}排第${record.seat}个`;
+}
+
+export function formatDailyReasonText(record) {
+  const label = record.reasonLabel || '未填写原因';
+  const note = String(record.note || '').trim();
+  if (!note) return label;
+  if (record.reasonCode === 'other' || label.startsWith('其他情况')) {
+    return `其他情况：${note}`;
+  }
+  return `${label}（${note}）`;
 }
 
 export function formatClassLabel(grade, classNo) {
@@ -69,7 +91,8 @@ export function flagItemLocationText(item) {
 }
 
 export function formatFlagItemText(item) {
-  return `${item.reasonLabel}：${flagItemLocationText(item)}（${item.points}分）`;
+  const noteText = item.notes?.length ? `（${item.notes.join('；')}）` : '';
+  return `${item.reasonLabel}${noteText}：${flagItemLocationText(item)}（${item.points}分）`;
 }
 
 function reasonOrder(code) {
@@ -112,6 +135,7 @@ export function summarizeFlag(records, date) {
         studentNos: [],
         studentCount: 0,
         classLevel: false,
+        notes: [],
         points: 0,
         count: 0,
       });
@@ -121,6 +145,8 @@ export function summarizeFlag(records, date) {
     if (nos.length) item.studentNos.push(...nos);
     else if (Number(record.studentCount) > 0) item.studentCount += Number(record.studentCount);
     else item.classLevel = true;
+    const note = String(record.note || '').trim();
+    if (note && !item.notes.includes(note)) item.notes.push(note);
     item.points += Number(record.points || 1);
     item.count += 1;
   }

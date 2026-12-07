@@ -1,5 +1,5 @@
 // 每次改动前端文件都要把 CACHE 版本号加一，否则手机上的离线缓存不会更新。
-const CACHE = 'duty-check-v11';
+const CACHE = 'duty-check-v13';
 const ASSETS = [
   './',
   './index.html',
@@ -20,6 +20,7 @@ const ASSETS = [
   './js/summary.js',
   './js/rating.js',
   './js/image-export.js',
+  './js/vision-ocr.js',
   './icons/icon-192.png',
   './icons/icon-512.png'
 ];
